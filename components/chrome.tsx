@@ -3,25 +3,9 @@
 import { useEffect, useState } from "react";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 
+import { ThornStar } from "@/components/brand/ThornStar";
 import { sections } from "@/data/site";
 import { useUI } from "./ui-provider";
-
-const D_PATH = "M18 10 H40 A30 30 0 0 1 40 70 H18 Z";
-
-/** The gradient "D" mark. `id` must be unique per page (it names the SVG gradient). */
-export function Glyph({ id, size, ...rest }: { id: string; size: number } & React.SVGProps<SVGPathElement>) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 80 80" fill="none" className="overflow-visible">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--cyan)" />
-          <stop offset="1" stopColor="var(--violet)" />
-        </linearGradient>
-      </defs>
-      <path d={D_PATH} fill={`url(#${id})`} {...rest} />
-    </svg>
-  );
-}
 
 /** "⌘K" on Apple platforms, "Ctrl K" elsewhere. */
 export function Kbd() {
@@ -32,7 +16,7 @@ export function Kbd() {
   return <>{k}</>;
 }
 
-/** One-time ~1.5s intro: D draws, fills, brackets slide in, loader bar, fade out. */
+/** One-time ~1.5s intro: logo spins and builds in, loader bar, fade out. */
 export function Intro() {
   const [show, setShow] = useState(true);
   useEffect(() => {
@@ -46,23 +30,9 @@ export function Intro() {
       className="fixed inset-0 z-[1000] flex items-center justify-center bg-bg [animation:introOut_.45s_cubic-bezier(.4,0,.2,1)_1.1s_forwards]"
     >
       <div className="flex flex-col items-center gap-[22px]">
-        <div className="flex items-center gap-1.5 font-mono text-[44px] text-cyan">
-          <span className="[animation:bracketL_.45s_cubic-bezier(.2,.8,.2,1)_.55s_both]">&lt;</span>
-          <span className="drop-shadow-[0_0_18px_var(--glow)]">
-            <Glyph
-              id="dg-intro"
-              size={76}
-              stroke="url(#dg-intro)"
-              strokeWidth={3}
-              strokeDasharray={240}
-              style={{
-                fillOpacity: 0,
-                animation: "drawD .6s cubic-bezier(.6,0,.2,1) both, fillD .35s ease .55s forwards",
-              }}
-            />
-          </span>
-          <span className="[animation:bracketR_.45s_cubic-bezier(.2,.8,.2,1)_.55s_both]">/&gt;</span>
-        </div>
+        <span className="block text-fg in-data-[theme=dark]:drop-shadow-[0_0_18px_rgba(229,231,235,.25)] [animation:introSpin_.9s_cubic-bezier(.2,.8,.2,1)_both]">
+          <ThornStar variant="full" size={76} animated />
+        </span>
         <div className="h-0.5 w-[120px] overflow-hidden rounded-sm bg-line">
           <div className="h-full origin-left bg-[image:var(--grad)] [animation:introBar_1s_cubic-bezier(.6,0,.2,1)_both]" />
         </div>
@@ -123,7 +93,7 @@ export function Nav() {
             aria-label="Davakashi, home"
             className="flex items-center gap-2.5 font-mono text-sm font-medium text-fg"
           >
-            <Glyph id="dg-nav" size={22} />
+            <ThornStar variant="small" size={24} className="thorn-star--spin" />
             <span>
               davakashi<span className="text-cyan">.dev</span>
             </span>

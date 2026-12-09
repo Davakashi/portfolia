@@ -602,36 +602,10 @@ html[data-cursor] [data-cur][data-ring] {
     opacity: 0;
   }
 }
-@keyframes drawD {
-  from {
-    stroke-dashoffset: 240;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes fillD {
-  from {
-    fill-opacity: 0;
-  }
-  to {
-    fill-opacity: 1;
-  }
-}
-@keyframes bracketL {
+@keyframes introSpin {
   from {
     opacity: 0;
-    transform: translateX(26px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes bracketR {
-  from {
-    opacity: 0;
-    transform: translateX(-26px);
+    transform: rotate(-240deg) scale(0.4);
   }
   to {
     opacity: 1;
@@ -666,5 +640,73 @@ html[data-cursor] [data-cur][data-ring] {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Thorn Star logo (from brand kit) */
+@layer components {
+  .thorn-star {
+    display: block;
+    flex: none;
+    overflow: visible;
+  }
+
+  /* Rotate/scale each arm around the mark's centre (200,200 in the 400×400 viewBox). */
+  .thorn-star__arm,
+  .thorn-star__core {
+    transform-box: view-box;
+    transform-origin: 200px 200px;
+  }
+
+  /* Intro build-in: arms whip in one after another, then the core swirl lands. ~1s total. */
+  .thorn-star--intro .thorn-star__arm {
+    animation: thornStarArm 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .thorn-star--intro .thorn-star__core {
+    animation: thornStarCore 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s both;
+  }
+
+  @keyframes thornStarArm {
+    from {
+      opacity: 0;
+      transform: rotate(-70deg) scale(0.15);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes thornStarCore {
+    from {
+      opacity: 0;
+      transform: rotate(-200deg) scale(0.2);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Nav hover: a 120° turn — long/short arms land back where they started. */
+  .thorn-star--spin {
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  a:hover > .thorn-star--spin,
+  a:focus-visible > .thorn-star--spin {
+    transform: rotate(120deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thorn-star--intro .thorn-star__arm,
+    .thorn-star--intro .thorn-star__core {
+      animation: none;
+    }
+    .thorn-star--spin,
+    a:hover > .thorn-star--spin,
+    a:focus-visible > .thorn-star--spin {
+      transition: none;
+      transform: none;
+    }
   }
 }
