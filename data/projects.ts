@@ -1,42 +1,99 @@
 export interface Project {
-  title: string;
-  description: string;
-  logo: string;
-  link: string;
   slug: string;
+  title: string;
+  /** "hackathon" projects get the large card with a result badge */
+  kicker: "hackathon" | "web app";
+  year?: string;
+  image: string;
+  imageAlt: string;
+  /** short text on the card */
+  blurb: string;
+  /** longer text in the detail modal */
+  summary: string;
+  role: string;
+  status: string;
+  context: string;
+  problem?: string;
+  solution?: string;
+  result?: string;
+  features: string[];
+  /** small chips on the card */
+  tags: string[];
+  /** chips in the modal */
+  stack: string[];
+  url?: string;
+  urlLabel?: string;
 }
 
+// Display order: cards, modal prev/next and command palette all follow this array.
 export const projects: Project[] = [
   {
+    slug: "carbon-credit-marketplace",
+    title: "Carbon Credit Marketplace",
+    kicker: "hackathon",
+    year: "2024",
+    image: "/events/must-startup-2024.jpg",
+    imageAlt: "The team at MUST Startup 2024",
+    blurb: "A blockchain-based marketplace for carbon credits.",
+    summary: "A blockchain-based marketplace for carbon credits.",
+    role: "Developer",
+    status: "1st place",
+    context: "MUST Startup 2024",
+    features: [],
+    tags: ["blockchain", "marketplace"],
+    stack: ["Blockchain"],
+  },
+  {
+    slug: "ai-safety-helmet",
+    title: "AI Safety Helmet",
+    kicker: "hackathon",
+    year: "2025",
+    image: "/events/must-startup-2025.jpg",
+    imageAlt: "The team at MUST Startup 2025",
+    blurb: "A smart helmet with an AI camera for hazard detection and impact alerts.",
+    summary: "A smart helmet with an AI camera for hazard detection and impact alerts.",
+    role: "Developer",
+    status: "3rd place",
+    context: "MUST Startup 2025",
+    features: ["AI camera for hazard detection", "Impact alerts"],
+    tags: ["computer vision", "iot"],
+    stack: ["Computer vision", "IoT"],
+  },
+  {
+    slug: "smart-city-system",
+    title: "Smart City System",
+    kicker: "hackathon",
+    year: "2026",
+    image: "/events/dev-hackathon-2026-card.jpg",
+    imageAlt: "The team at Dev Hackathon 2026",
+    blurb: "A smart city system.",
+    summary: "A smart city system built at Dev Hackathon 2026.",
+    role: "Developer",
+    status: "3rd place",
+    context: "Dev Hackathon 2026",
+    features: [],
+    tags: ["smart city"],
+    stack: ["Smart city"],
+  },
+  {
+    slug: "moviedb-explorer",
     title: "MovieDB Explorer",
-    description:
-      "A web application that allows users to explore and search for movies using the TMDB API. Features include movie details, ratings, genres, and poster previews with a responsive UI built using React.",
-    logo: "/logos/moviedb.png",
-    link: "https://github.com/Davakashi/MovieDB",
-    slug: "moviedb",
-  },
-  {
-    title: "Personal Portfolio",
-    description:
-      "Developed this portfolio site to showcase my projects, skills, and experience. Features responsive design, interactive components, and modern frontend best practices.",
-    logo: "/logos/vsc.svg",
-    link: "https://github.com/Davakashi/portfolia",
-    slug: "personal-portfolio",
-  },
-  {
-    title: "Animax Clone",
-    description:
-      "Recreated the Animax website as a beginner project to practice core web development skills. Focused on responsive layouts, semantic HTML, and clean CSS while adding basic interactivity with vanilla JavaScript.",
-    logo: "/logos/animax.png",
-    link: "https://github.com/Davakashi/animax-copy",
-    slug: "animax",
-  },
-  {
-    title: "Home Finance",
-    description:
-      "Built a simple web app to track income and expenses while learning the basics of web development. Implemented form handling, dynamic DOM updates, and local storage to save data.",
-    logo: "/logos/html_icon.svg",
-    link: "https://github.com/Davakashi/home-finance-2024",
-    slug: "home-finance",
+    kicker: "web app",
+    image: "/projects/moviedb.jpg",
+    imageAlt: "MovieDB Explorer screenshot",
+    blurb:
+      "Search and explore movies through the TMDB API, with details, ratings, genres and poster previews in a responsive React UI.",
+    summary: "A web app for exploring and searching movies using the TMDB API.",
+    role: "Solo developer",
+    status: "Open source",
+    context: "Personal project",
+    problem: "Finding a movie and its key details quickly across a large catalogue.",
+    solution: "A React front end on the TMDB API with search, detail pages and poster previews.",
+    result: "Live at davakashi.github.io/MovieDB.",
+    features: ["Movie search", "Details, ratings and genres", "Poster previews", "Responsive UI"],
+    tags: [],
+    stack: ["React", "TMDB API"],
+    url: "https://davakashi.github.io/MovieDB/",
+    urlLabel: "live demo",
   },
 ];

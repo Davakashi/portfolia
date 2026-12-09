@@ -15,6 +15,7 @@ const compat = new FlatCompat({
 });
 
 export default [
+  { ignores: [".next/**", "out/**", "next-env.d.ts", "design_handoff_portfolio/**"] },
   ...compat.extends("next", "next/core-web-vitals", "prettier"),
   {
     plugins: {
@@ -42,7 +43,7 @@ export default [
     },
   },
   ...compat.extends("plugin:@typescript-eslint/recommended", "prettier").map((config) => ({
-      ...config,
+    ...config,
     files: ["**/*.+(ts|tsx)"],
   })),
   {
