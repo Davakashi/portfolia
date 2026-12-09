@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 
+import { ThornLoader } from "@/components/brand/ThornLoader";
 import { ThornStar } from "@/components/brand/ThornStar";
 import { sections } from "@/data/site";
 import { useUI } from "./ui-provider";
@@ -16,26 +17,22 @@ export function Kbd() {
   return <>{k}</>;
 }
 
-/** One-time ~1.5s intro: logo spins and builds in, loader bar, fade out. */
+/** One-time ~2s intro: Thorn Star builds in over the thorn loader, then fades out. */
 export function Intro() {
   const [show, setShow] = useState(true);
   useEffect(() => {
-    const t = setTimeout(() => setShow(false), 1700);
+    const t = setTimeout(() => setShow(false), 2200);
     return () => clearTimeout(t);
   }, []);
   if (!show) return null;
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[1000] flex items-center justify-center bg-bg [animation:introOut_.45s_cubic-bezier(.4,0,.2,1)_1.1s_forwards]"
+      className="fixed inset-0 z-[1000] flex items-center justify-center bg-bg [animation:introOut_.45s_cubic-bezier(.4,0,.2,1)_1.75s_forwards]"
     >
-      <div className="flex flex-col items-center gap-[22px]">
-        <span className="block text-fg in-data-[theme=dark]:drop-shadow-[0_0_18px_rgba(229,231,235,.25)] [animation:introSpin_.9s_cubic-bezier(.2,.8,.2,1)_both]">
-          <ThornStar variant="full" size={76} animated />
-        </span>
-        <div className="h-0.5 w-[120px] overflow-hidden rounded-sm bg-line">
-          <div className="h-full origin-left bg-[image:var(--grad)] [animation:introBar_1s_cubic-bezier(.6,0,.2,1)_both]" />
-        </div>
+      <div className="flex flex-col items-center gap-[34px] text-fg">
+        <ThornStar variant="full" size={168} animated className="size-[clamp(112px,30vw,168px)]" />
+        <ThornLoader width={240} className="h-auto w-[clamp(180px,60vw,240px)]" />
       </div>
     </div>
   );

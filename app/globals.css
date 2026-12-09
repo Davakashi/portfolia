@@ -602,28 +602,10 @@ html[data-cursor] [data-cur][data-ring] {
     opacity: 0;
   }
 }
-@keyframes introSpin {
-  from {
-    opacity: 0;
-    transform: rotate(-240deg) scale(0.4);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes introOut {
   to {
     opacity: 0;
     visibility: hidden;
-  }
-}
-@keyframes introBar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -643,7 +625,7 @@ html[data-cursor] [data-cur][data-ring] {
   }
 }
 
-/* Thorn Star logo (from brand kit) */
+/* Thorn Star logo + intro loader (from brand kit) */
 @layer components {
   .thorn-star {
     display: block;
@@ -651,40 +633,211 @@ html[data-cursor] [data-cur][data-ring] {
     overflow: visible;
   }
 
-  /* Rotate/scale each arm around the mark's centre (200,200 in the 400×400 viewBox). */
+  /* Everything turns/scales around the mark's centre (200,200 in the 400×400 viewBox). */
+  .thorn-star__body,
   .thorn-star__arm,
-  .thorn-star__core {
+  .thorn-star__core,
+  .thorn-star__ring,
+  .thorn-star__flare {
     transform-box: view-box;
     transform-origin: 200px 200px;
   }
 
-  /* Intro build-in: arms whip in one after another, then the core swirl lands. ~1s total. */
-  .thorn-star--intro .thorn-star__arm {
-    animation: thornStarArm 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 70ms);
+  /* ───────────────────────── Intro sequence ─────────────────────────
+   --ts scales the whole timeline (1 = ~1.5s; 0.8 = faster, 1.2 = slower).
+   0.00s  core swirl spins in from a point, whole mark starts a spin-down
+   0.14s  long arms whip out, then short arms (60ms apart, slight overshoot)
+   0.62s  barbs pop
+   0.72s  hairlines etch in like a needle, then fill
+   0.78s  lock-in: the mark punches to 104%, shockwave ring + light flare streaks
+   0.70s→ glow flares and settles to a soft halo                         */
+
+  .thorn-star--intro {
+    --ts: 1;
+    --thorn-glow: rgba(255, 255, 255, 0.55);
+    --thorn-glow-rest: rgba(255, 255, 255, 0.14);
+    animation: thornStarGlow calc(1.3s * var(--ts)) ease-out calc(0.7s * var(--ts)) both;
   }
-  .thorn-star--intro .thorn-star__core {
-    animation: thornStarCore 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s both;
+  html[data-theme="light"] .thorn-star--intro {
+    --thorn-glow: transparent;
+    --thorn-glow-rest: transparent;
   }
 
-  @keyframes thornStarArm {
-    from {
-      opacity: 0;
-      transform: rotate(-70deg) scale(0.15);
+  .thorn-star--intro .thorn-star__body {
+    animation: thornStarSpin calc(1.25s * var(--ts)) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .thorn-star--intro .thorn-star__core {
+    animation: thornStarCore calc(0.75s * var(--ts)) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .thorn-star--intro .thorn-star__arm {
+    animation: thornStarArm calc(0.6s * var(--ts)) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc((0.14s + var(--i, 0) * 0.06s) * var(--ts));
+  }
+
+  .thorn-star--intro .thorn-star__barb {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: thornStarBarb calc(0.32s * var(--ts)) cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc((0.62s + var(--i, 0) * 0.05s + var(--j, 0) * 0.04s) * var(--ts));
+  }
+
+  .thorn-star--intro .thorn-star__hair {
+    stroke-width: 1.6;
+    animation: thornStarHair calc(0.55s * var(--ts)) ease-out both;
+    animation-delay: calc((0.72s + var(--i, 0) * 0.05s) * var(--ts));
+  }
+
+  .thorn-star--intro .thorn-star__ring {
+    animation: thornStarRing calc(0.85s * var(--ts)) cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.78s * var(--ts)) both;
+  }
+  .thorn-star--intro .thorn-star__ring--echo {
+    animation-name: thornStarRingEcho;
+    animation-delay: calc(0.9s * var(--ts));
+  }
+
+  .thorn-star--intro .thorn-star__flare--h {
+    animation: thornStarFlareH calc(0.7s * var(--ts)) cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.8s * var(--ts)) both;
+  }
+  .thorn-star--intro .thorn-star__flare--v {
+    animation: thornStarFlareV calc(0.6s * var(--ts)) cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.86s * var(--ts)) both;
+  }
+
+  @keyframes thornStarSpin {
+    0% {
+      transform: rotate(-160deg) scale(0.86);
     }
-    to {
-      opacity: 1;
+    60% {
+      transform: rotate(-6deg) scale(1.045);
+    }
+    100% {
       transform: none;
     }
   }
   @keyframes thornStarCore {
+    0% {
+      opacity: 0;
+      transform: rotate(-540deg) scale(0.1);
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes thornStarArm {
+    0% {
+      opacity: 0;
+      transform: rotate(-50deg) scale(0.04);
+    }
+    55% {
+      opacity: 1;
+      transform: rotate(5deg) scale(1.07);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes thornStarBarb {
     from {
       opacity: 0;
-      transform: rotate(-200deg) scale(0.2);
+      transform: scale(0);
     }
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  @keyframes thornStarHair {
+    0% {
+      stroke: currentColor;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      stroke-opacity: 1;
+      fill-opacity: 0;
+    }
+    70% {
+      stroke: currentColor;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      stroke-opacity: 1;
+      fill-opacity: 0;
+    }
+    100% {
+      stroke: currentColor;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      stroke-opacity: 0;
+      fill-opacity: 1;
+    }
+  }
+  @keyframes thornStarRing {
+    0% {
+      opacity: 0;
+      transform: scale(0.12);
+    }
+    15% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.3);
+    }
+  }
+  @keyframes thornStarRingEcho {
+    0% {
+      opacity: 0;
+      transform: scale(0.1);
+    }
+    20% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+  }
+  @keyframes thornStarFlareH {
+    0% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    30% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(1.2);
+    }
+  }
+  @keyframes thornStarFlareV {
+    0% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+    30% {
+      opacity: 0.85;
+      transform: scaleY(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleY(1.15);
+    }
+  }
+  @keyframes thornStarGlow {
+    0% {
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    30% {
+      filter: drop-shadow(0 0 26px var(--thorn-glow));
+    }
+    100% {
+      filter: drop-shadow(0 0 14px var(--thorn-glow-rest));
     }
   }
 
@@ -698,15 +851,139 @@ html[data-cursor] [data-cur][data-ring] {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .thorn-star--intro .thorn-star__arm,
-    .thorn-star--intro .thorn-star__core {
-      animation: none;
+    .thorn-star--intro,
+    .thorn-star--intro * {
+      animation: none !important;
+    }
+    .thorn-star--intro .thorn-star__fx {
+      display: none;
     }
     .thorn-star--spin,
     a:hover > .thorn-star--spin,
     a:focus-visible > .thorn-star--spin {
       transition: none;
       transform: none;
+    }
+  }
+
+  /* ───────────────────────── ThornLoader ─────────────────────────
+   Needle grows from the centre out (0 → 1.25s), thorns pop as the edge passes,
+   sparks ride the tips and flash at the end, sigil double-lines settle in.
+   --tl scales the timeline (1 = ~1.6s). Keep it in step with the logo's --ts. */
+
+  .thorn-loader {
+    --tl: 1;
+    display: block;
+    overflow: visible;
+  }
+  .thorn-loader__track {
+    opacity: 0.16;
+  }
+  .thorn-loader__needle,
+  .thorn-loader__hair,
+  .thorn-loader__run {
+    transform-box: view-box;
+    transform-origin: 200px 24px;
+  }
+  .thorn-loader__needle {
+    animation: thornLoaderGrow calc(1.25s * var(--tl)) cubic-bezier(0.3, 0.1, 0.25, 1) both;
+  }
+  .thorn-loader__thorn {
+    transform-box: fill-box;
+    animation: thornLoaderThorn calc(0.28s * var(--tl)) cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--d, 0s) * var(--tl));
+  }
+  .thorn-loader__hair {
+    animation: thornLoaderHair calc(0.4s * var(--tl)) cubic-bezier(0.2, 0.8, 0.2, 1) calc(1.18s * var(--tl)) both;
+  }
+  .thorn-loader__run--l {
+    animation: thornLoaderRunL calc(1.25s * var(--tl)) cubic-bezier(0.3, 0.1, 0.25, 1) both;
+  }
+  .thorn-loader__run--r {
+    animation: thornLoaderRunR calc(1.25s * var(--tl)) cubic-bezier(0.3, 0.1, 0.25, 1) both;
+  }
+  .thorn-loader__spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: thornLoaderSpark calc(0.5s * var(--tl)) ease-out calc(1.2s * var(--tl)) both;
+  }
+
+  @keyframes thornLoaderGrow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes thornLoaderThorn {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes thornLoaderHair {
+    from {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes thornLoaderRunL {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(-192px);
+    }
+  }
+  @keyframes thornLoaderRunR {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(192px);
+    }
+  }
+  @keyframes thornLoaderSpark {
+    0% {
+      opacity: 1;
+      transform: none;
+    }
+    35% {
+      opacity: 1;
+      transform: scale(1.8) rotate(45deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0) rotate(90deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thorn-loader *,
+    .thorn-loader {
+      animation: none !important;
+    }
+    .thorn-loader__run {
+      display: none;
     }
   }
 }
