@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 
 import { site } from "@/data/site";
-import { validate } from "@/lib/contact";
+import { isBot, validate } from "@/lib/contact";
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
+  // Pretend success so bots get no signal to adapt.
+  if (isBot(body)) return NextResponse.json({ ok: true });
   const input = validate(body);
   if (typeof input === "string") return NextResponse.json({ error: input }, { status: 400 });
 

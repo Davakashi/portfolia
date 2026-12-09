@@ -19,3 +19,11 @@ export function validate(body: unknown): ContactInput | string {
   if (!EMAIL_RE.test(out.email)) return "Please enter a valid email address.";
   return out;
 }
+
+export const MIN_FILL_MS = 3000;
+
+/** shortcut: stops naive form-filling bots only, add real per-IP rate limiting (e.g. Upstash) if spam gets through */
+export function isBot(body: unknown): boolean {
+  const raw = (body ?? {}) as Record<string, unknown>;
+  return Boolean(raw.website) || typeof raw.elapsed !== "number" || raw.elapsed < MIN_FILL_MS;
+}

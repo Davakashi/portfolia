@@ -10,6 +10,7 @@ type Status = { state: "idle" | "sending" } | { state: "sent"; to: string } | { 
 
 function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
+  const [openedAt] = useState(Date.now);
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -21,7 +22,7 @@ function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, elapsed: Date.now() - openedAt }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || "Something went wrong. Please email me directly.");
@@ -64,6 +65,8 @@ function ContactForm() {
   const label = "font-mono text-xs text-muted";
   return (
     <form onSubmit={submit} className="grid gap-[22px]">
+      {/* Honeypot: hidden from people and screen readers, bots fill it in. */}
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3.5">
         <label className="grid gap-2">
           <span className={label}>name</span>
