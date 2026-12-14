@@ -13,12 +13,14 @@ const display = Space_Grotesk({
 const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains-mono" });
 
+const ogImage = { url: "/og-image.webp", width: 1200, height: 630, alt: site.title };
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: site.title,
   description: site.description,
-  openGraph: { title: site.title, description: site.description, type: "website", images: ["/profile.jpg"] },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  openGraph: { title: site.title, description: site.description, type: "website", images: [ogImage] },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [ogImage] },
 };
 
 export const viewport: Viewport = { themeColor: "#0A0E17" };
